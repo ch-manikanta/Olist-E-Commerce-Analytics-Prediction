@@ -1,0 +1,5 @@
+data/raw/
+olist_geolocation_dataset.csv
+__pycache__/
+*.pyc
+.DS_Store

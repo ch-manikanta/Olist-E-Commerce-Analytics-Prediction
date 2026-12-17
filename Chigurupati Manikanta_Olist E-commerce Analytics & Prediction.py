@@ -71,10 +71,20 @@ st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 # ============================================================================
 @st.cache_data(show_spinner="Loading raw Olist tables...")
 def load_raw():
-    missing = [f for f in RAW_FILES.values() if not (RAW_DIR / f).exists()]
+    data_dir = RAW_DIR
+    missing = [f for f in RAW_FILES.values() if not (data_dir / f).exists()]
+    if missing:
+        try:
+            import kagglehub
+            kaggle_path = Path(kagglehub.dataset_download("olistbr/brazilian-ecommerce"))
+            if all((kaggle_path / f).exists() for f in RAW_FILES.values()):
+                data_dir = kaggle_path
+                missing = []
+        except Exception:
+            pass
     if missing:
         return None, missing
-    raw = {name: pd.read_csv(RAW_DIR / fname) for name, fname in RAW_FILES.items()}
+    raw = {name: pd.read_csv(data_dir / fname) for name, fname in RAW_FILES.items()}
     return raw, []
 
 
