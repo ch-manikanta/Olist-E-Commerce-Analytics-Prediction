@@ -1,0 +1,20 @@
+table,column,issue,count,treatment,reason
+orders,order_approved_at,missing (order never approved),160,kept as NaT,Order truly has no approval event yet; filling would fabricate a timestamp
+orders,order_delivered_carrier_date,missing (never handed to carrier),1783,kept as NaT,Applies to non-shipped/delivered orders; excluded from shipping-time metrics
+orders,order_delivered_customer_date,missing (not yet/never delivered),2965,kept as NaT; excluded from delivery-time & on-time KPIs,Cannot compute a delivery duration or lateness without an actual delivery date
+orders,order_status/order_delivered_customer_date,status=delivered but delivery date is NULL,8,"row kept, flagged, excluded from delivery-time KPIs","Inconsistent record; dropping loses the order, so we only exclude it from metrics needing the field"
+orders,order_delivered_carrier_date,carrier handoff precedes approval timestamp,1359,"row kept, flagged; not excluded","Likely operational logging lag, not a fatal error"
+orders,order_status,status != delivered but has a delivery date,6,"row kept, flagged",Order delivered then canceled after the fact; both events kept
+order_items,order_id,orders with zero order_items rows,775,left as 0-item orders after merge,Confirmed to be unavailable/canceled/created/invoiced/shipped orders with no recorded line item
+order_payments,payment_installments,value <= 0,2,corrected to 1,A completed payment implies >= 1 installment; 0/negative is a data-entry artifact
+order_payments,payment_value,value <= 0 (voucher rows),9,kept as-is,A $0 voucher line can legitimately fully offset a small item; dropping breaks the order's payment sum
+order_payments,order_id,orders paid via >1 payment row (split payment),2961,summed to one payment_value per order; primary_payment_type = largest-share method,Order-level revenue must not be multiplied by counting each payment row
+order_reviews,review_id,review_id reused across different order_id values,1603,kept all rows; order_id used as the join key instead,Known Olist quirk: review_id is not a reliable primary key
+order_reviews,order_id,orders with more than one review row,547,kept the most recently answered review per order,One review score per order is needed for order-level analysis
+order_reviews,review_comment_title/message,free-text comment missing,87123/57898,kept as NaN (not filled),Absence of free text is a legitimate score-only response
+customers,customer_unique_id,same person appears on multiple customer_id/orders,3345,"kept as-is; customer_id for order joins, customer_unique_id for repeat-customer metrics",Intended dataset design; collapsing would misrepresent an order's owner
+category_translation,product_category_name,2 category codes used by products but absent from translation table,13,added manual English mappings,Translation table was incomplete for 2 of 73 codes actually in use
+products,product_category_name,category missing,610,filled with 'unknown',Preserves the product row as an explicit Unknown bucket instead of dropping it
+products,product_weight_g/length/height/width,physical dimensions missing,2,"kept as NaN, excluded only from size-dependent calcs","Only 2 of 32,951 products affected; immaterial"
+geolocation,(all columns),fully duplicated rows,261831,dropped exact duplicates,Duplicate lat/lng/city/state rows add no information and bias the mean
+geolocation,geolocation_zip_code_prefix,many raw points per zip prefix,719317,"collapsed to 1 row/prefix via median lat/lng, modal city/state",Median is robust to occasional mis-geocoded outliers

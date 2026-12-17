@@ -1,0 +1,44 @@
+[
+  {
+    "title": "Late deliveries are the single strongest lever on customer satisfaction",
+    "evidence": "Late orders average 2.57/5 vs 4.29/5 for on-time orders (Mann-Whitney p<0.001, rank-biserial=-0.55 \u2014 a large effect).",
+    "meaning": "Hitting the promised delivery date matters far more to satisfaction than shaving days off an already-fast delivery. This is an association from historical data, not a proven cause.",
+    "action": "Prioritize on-time-rate improvement (carrier SLAs, safer delivery-window estimates) over speeding up already on-time orders."
+  },
+  {
+    "title": "Delivery risk concentrates heavily in a handful of states",
+    "evidence": "Worst 5 states by late rate (min. 200 delivered orders): AL (23.9%), MA (19.7%), PI (16.0%), CE (15.3%), SE (15.2%).",
+    "meaning": "Logistics risk is regional, likely tied to carrier coverage or distance from the SP/RJ/MG seller hub.",
+    "action": "Audit carrier performance and delivery-window estimates specifically for these states; consider wider promised windows there."
+  },
+  {
+    "title": "Repeat purchasing is rare \u2014 this marketplace runs on acquisition, not retention",
+    "evidence": "Only 3.1% of unique customers placed more than one order in the observed window.",
+    "meaning": "Classic loyalty/CRM plays will have limited near-term revenue impact until repeat rate improves.",
+    "action": "Treat first-order experience (delivery + product fit) as the primary lever on lifetime value."
+  },
+  {
+    "title": "Revenue is concentrated in a small number of states and sellers",
+    "evidence": "SP alone accounts for R$ 5,998,227, 2.8x the next state. Top 10% of sellers generate 67% of revenue.",
+    "meaning": "Both geographic and seller concentration create single points of failure.",
+    "action": "Track top-decile seller health (volume, review score, late rate) as a named risk metric."
+  },
+  {
+    "title": "Freight cost eats a disproportionate share of revenue in specific categories",
+    "evidence": "Highest freight-to-price ratio categories (min. 30 orders): christmas_supplies (37%), food_drink (28%), books_general_interest (26%).",
+    "meaning": "These categories may be structurally unprofitable to ship at current freight pricing.",
+    "action": "Review freight pricing or minimum order thresholds for high freight-ratio categories."
+  },
+  {
+    "title": "Bottom-rated categories cluster around furniture and apparel, not high-volume categories",
+    "evidence": "Lowest average review score (min. 30 orders): furniture_mattress_and_upholstery (3.22/5), fashio_female_clothing (3.50/5), fashion_male_clothing (3.60/5).",
+    "meaning": "Fit/sizing and physical-condition-on-arrival issues likely drive dissatisfaction here, distinct from delivery timeliness.",
+    "action": "Investigate seller-side packaging/description quality in these categories."
+  },
+  {
+    "title": "Credit card dominates payment, and installment count tracks with order value",
+    "evidence": "75.4% of orders use credit card as the primary method; installment count correlates with order value (r=0.32).",
+    "meaning": "Installment-friendly credit is doing real work supporting larger basket sizes.",
+    "action": "Protect and extend installment options, especially for higher-ticket categories."
+  }
+]
