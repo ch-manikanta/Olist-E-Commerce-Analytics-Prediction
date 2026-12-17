@@ -1,0 +1,7 @@
+streamlit==1.64.0
+pandas==3.0.2
+numpy==2.4.4
+scipy==1.17.1
+scikit-learn==1.8.0
+plotly==7.1.0
+shap==0.52.0
